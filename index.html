@@ -517,40 +517,55 @@ Gesucht ist:
             </div>
           </div>
 
-          <!-- Aufgabe 2 -->
-          <div class="section">
-            <div class="section-header">
-              <div class="section-header-left">
-                <div class="pill">Aufgabe 2</div>
-                <h2>Bit-Rätsel mit XOR</h2>
-              </div>
-              <span class="difficulty">🔸 fordernd</span>
-            </div>
-            <p>
-              Gesucht ist die <strong>kleinste positive ganze Zahl</strong> <code>x</code>, für die
-              folgende Gleichung erfüllt ist:
-            </p>
-            <div class="code-block" data-label="Bedingung">
-<pre>x XOR (x &lt;&lt; 1) == 42</pre>
-            </div>
-            <p>
-              Dabei ist <code>&lt;&lt;</code> der Bitshift-Operator nach links (Verschiebung um 1 Bit),
-              und <code>XOR</code> ist das bitweise exklusive Oder.
-            </p>
-            <p class="note">
-              Schreibe ein Programm, das alle positiven Zahlen <code>x</code> hochzählt, bis die Bedingung
-              erfüllt ist, und gib dann diese kleinste Lösung aus.
-            </p>
-            <p>
-              <strong>Zweite Ziffer:</strong> die <strong>Quersumme</strong> der gefundenen Zahl <code>x</code>.
-            </p>
-            <div class="tag-row">
-              <span class="tag">Bitoperationen</span>
-              <span class="tag">Brute Force</span>
-              <span class="tag">XOR / Shift</span>
-            </div>
-          </div>
-        </section>
+  <!-- Aufgabe 2 (NEU) -->
+<div class="section">
+  <div class="section-header">
+    <div class="section-header-left">
+      <div class="pill">Aufgabe 2</div>
+      <h2>Gray-Cycle (16-bit) – Zykluslänge finden</h2>
+    </div>
+    <span class="difficulty">🔸 fordernd (aber eindeutig)</span>
+  </div>
+
+  <p>
+    Wir arbeiten strikt mit <strong>16-Bit unsigned</strong> Zahlen, also im Bereich
+    <code>0..65535</code>. Nach jeder Operation wird automatisch auf 16 Bit gekürzt
+    (Maskierung mit <code>0xFFFF</code>).
+  </p>
+
+  <p>Definiere die Funktion:</p>
+  <div class="code-block" data-label="Definition">
+<pre>f(x) = (x XOR (x &lt;&lt; 1)) &amp; 0xFFFF</pre>
+  </div>
+
+  <p>
+    Starte mit <code>x0 = 42</code> und iteriere:
+    <code>x(n+1) = f(xn)</code>.
+  </p>
+
+  <p>
+    Da es nur 65536 Zustände gibt, musst du irgendwann in einen Zyklus geraten.
+    Bestimme die <strong>Zykluslänge L</strong> der Sequenz (also die Länge des wiederholenden Teils),
+    <em>nicht</em> die gesamte Strecke bis zum ersten Wiedersehen.
+  </p>
+
+  <div class="code-block" data-label="Hinweis (kein Muss)">
+<pre>Du kannst z.B.:
+- Besuchsindex-Array (size 65536) nutzen, oder
+- Floyds Cycle-Finding ("Tortoise &amp; Hare").</pre>
+  </div>
+
+  <p class="note">
+    <strong>Zweite Ziffer:</strong> <strong>L mod 10</strong> (die letzte Dezimalziffer der Zykluslänge).
+  </p>
+
+  <div class="tag-row">
+    <span class="tag">Bitoperationen</span>
+    <span class="tag">Endliche Automaten</span>
+    <span class="tag">Cycle Detection</span>
+    <span class="tag">Maskierung / Wortbreite</span>
+  </div>
+</div>
 
         <!-- Rechte Spalte -->
         <section>
