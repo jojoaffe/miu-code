@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Miu Coding Challenge</title>
+  <style>
+    :root {
+      --bg: #f3f4f6;
+      --card-bg: #ffffff;
+      --card-border: #d1d5db;
+      --accent: #0f62fe;          /* SAP/Fiori-mäßiges Blau */
+      --accent-soft: #e0ebff;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --pill-bg: #eef2ff;
+      --pill-border: #c7d2fe;
+      --tag-bg: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 32px 16px;
+      position: relative;
+      overflow-x: hidden;   /* Scrollen nach unten erlaubt */
+    }
+
+    /* große, sichtbare MIU-Schäfchen im Hintergrund */
+    .sheep-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.2;
+    }
+
+    .sheep {
+      position: absolute;
+      font-size: clamp(2.4rem, 3.8vw, 3.4rem);
+      color: #9ca3af;
+      white-space: nowrap;
+      animation: sheepFloat linear infinite;
+    }
+
+    @keyframes sheepFloat {
+      from {
+        transform: translate3d(-25vw, 0, 0);
+      }
+      to {
+        transform: translate3d(125vw, 0, 0);
+      }
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1040px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 18px;
+      border: 1px solid var(--card-border);
+      box-shadow:
+        0 8px 20px rgba(15, 23, 42, 0.06),
+        0 0 0 1px rgba(148, 163, 184, 0.18);
+      padding: 20px 22px 22px;
+    }
+
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0f62fe, #6c8cff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-text span:first-child {
+      font-size: 0.85rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #374151;
+    }
+
+    .brand-text span:last-child {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .badge {
+      font-size: 0.8rem;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      color: #4338ca;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    .header-main {
+      margin-bottom: 18px;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 14px;
+    }
+
+    .header-main h1 {
+      margin: 0;
+      font-size: clamp(1.9rem, 2.5vw, 2.2rem);
+      letter-spacing: 0.02em;
+    }
+
+    .header-main p {
+      margin: 6px 0 0;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 600px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 840px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .section {
+      background: #f9fafb;
+      border-radius: 16px;
+      border: 1px solid #e5e7eb;
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .section-header-left {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .pill {
+      font-size: 0.75rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #1d4ed8;
+      font-weight: 500;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .difficulty {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    p {
+      margin: 4px 0;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    ul {
+      margin: 4px 0 2px 18px;
+      padding: 0;
+      font-size: 0.9rem;
+    }
+
+    .list-compact li {
+      margin-bottom: 3px;
+    }
+
+    .note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 0.83rem;
+    }
+
+    code {
+      background: #e5e7eb;
+      padding: 2px 4px;
+      border-radius: 4px;
+    }
+
+    .code-block {
+      margin-top: 4px;
+      background: #e5e7eb;
+      border-radius: 10px;
+      padding: 6px 8px;
+      border: 1px solid #d1d5db;
+      position: relative;
+      overflow-x: auto;
+    }
+
+    .code-block::before {
+      content: attr(data-label);
+      position: absolute;
+      top: 4px;
+      right: 8px;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    pre {
+      margin: 0;
+      white-space: pre;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--tag-bg);
+      color: #374151;
+    }
+
+    footer {
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <!-- große MIU-Schäfchen im Hintergrund -->
+  <div class="sheep-layer" aria-hidden="true"></div>
+
+  <div class="shell">
+    <div class="card">
+      <div class="topline">
+        <div class="brand">
+          <div class="brand-logo">μ</div>
+          <div class="brand-text">
+            <span>MIU LABS</span>
+            <span>Private Coding Challenge</span>
+          </div>
+        </div>
+        <div class="badge">
+          <span class="badge-dot"></span>
+          Nur mit eigenem Code lösbar
+        </div>
+      </div>
+
+      <div class="header-main">
+        <h1>Miu Coding Challenge</h1>
+        <p>
+          Vier Programmieraufgaben, vier Ziffern. Jede Aufgabe liefert genau eine Dezimalziffer (0–9).
+          Alle Ziffern zusammen ergeben deinen Geheimcode – ganz ohne automatische Überprüfung.
+        </p>
+      </div>
+
+      <div class="layout">
+        <!-- Linke Spalte -->
+        <section>
+          <!-- Aufgabe 1 -->
+          <div class="section">
+            <div class="section-header">
+              <div class="section-header-left">
+                <div class="pill">Aufgabe 1</div>
+                <h2>Bit-Summen-Analyse</h2>
+              </div>
+              <span class="difficulty">🔹 knifflig</span>
+            </div>
+            <p>
+              Schreibe ein Programm in einer Sprache deiner Wahl, das die folgende Summe berechnet:
+            </p>
+            <p>
+              Für alle ganzen Zahlen <code>i</code> von <code>1</code> bis <code>1000</code> sollst du die
+              Anzahl der gesetzten Bits (<em>1-Bits</em>) in der Binärdarstellung von <code>i</code> bestimmen
+              und diese Werte aufsummieren.
+            </p>
+            <div class="code-block" data-label="Mathematische Formulierung">
+<pre>Sei popcount(i) = Anzahl der 1-Bits in der Binärdarstellung von i.
+
+Gesucht ist:
+    S = ∑ popcount(i)    für i = 1..1000</pre>
+            </div>
+            <p class="note">
+              <strong>Erste Ziffer:</strong> die <strong>letzte Dezimalziffer</strong> der Summe <code>S</code>.
+            </p>
+            <ul class="list-compact">
+              <li>Sprache frei wählbar (Python, Java, C++, Rust, …)</li>
+              <li>Brute Force ist absolut in Ordnung.</li>
+            </ul>
+            <div class="tag-row">
+              <span class="tag">Bits &amp; Binärdarstellung</span>
+              <span class="tag">Schleifen</span>
+              <span class="tag">popcount</span>
+            </div>
+          </div>
+
+          <!-- Aufgabe 2 -->
+          <div class="section">
+            <div class="section-header">
+              <div class="section-header-left">
+                <div class="pill">Aufgabe 2</div>
+                <h2>Bit-Rätsel mit XOR</h2>
+              </div>
+              <span class="difficulty">🔸 fordernd</span>
+            </div>
+            <p>
+              Gesucht ist die <strong>kleinste positive ganze Zahl</strong> <code>x</code>, für die
+              folgende Gleichung erfüllt ist:
+            </p>
+            <div class="code-block" data-label="Bedingung">
+<pre>x XOR (x &lt;&lt; 1) == 42</pre>
+            </div>
+            <p>
+              Dabei ist <code>&lt;&lt;</code> der Bitshift-Operator nach links (Verschiebung um 1 Bit),
+              und <code>XOR</code> ist das bitweise exklusive Oder.
+            </p>
+            <p class="note">
+              Schreibe ein Programm, das alle positiven Zahlen <code>x</code> hochzählt, bis die Bedingung
+              erfüllt ist, und gib dann diese kleinste Lösung aus.
+            </p>
+            <p>
+              <strong>Zweite Ziffer:</strong> die <strong>Quersumme</strong> der gefundenen Zahl <code>x</code>.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Bitoperationen</span>
+              <span class="tag">Brute Force</span>
+              <span class="tag">XOR / Shift</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Rechte Spalte -->
+        <section>
+          <!-- Aufgabe 3 -->
+          <div class="section">
+            <div class="section-header">
+              <div class="section-header-left">
+                <div class="pill">Aufgabe 3</div>
+                <h2>Pythagoreische Tripel zählen</h2>
+              </div>
+              <span class="difficulty">🔶 Master</span>
+            </div>
+            <p>
+              Schreibe ein Programm, das alle <strong>pythagoreischen Tripel</strong> <code>(x, y, z)</code>
+              mit folgenden Eigenschaften findet:
+            </p>
+            <ul class="list-compact">
+              <li><code>x</code>, <code>y</code>, <code>z</code> sind ganze Zahlen,</li>
+              <li><code>1 ≤ x &lt; y &lt; z</code>,</li>
+              <li><code>x² + y² = z²</code>,</li>
+              <li><code>z ≤ 25</code>.</li>
+            </ul>
+            <p>
+              Zähle, wie viele solcher Tripel es gibt.
+            </p>
+            <div class="code-block" data-label="Skizze einer Lösungsidee">
+<pre>count = 0
+für x von 1 bis 25:
+  für y von x+1 bis 25:
+    für z von y+1 bis 25:
+      wenn x*x + y*y == z*z:
+        count += 1</pre>
+            </div>
+            <p class="note">
+              <strong>Dritte Ziffer:</strong> die ermittelte Anzahl <code>count</code>.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Zahlentheorie</span>
+              <span class="tag">verschachtelte Schleifen</span>
+            </div>
+          </div>
+
+          <!-- Aufgabe 4 -->
+          <div class="section">
+            <div class="section-header">
+              <div class="section-header-left">
+                <div class="pill">Aufgabe 4</div>
+                <h2>Task-Queue-Simulation</h2>
+              </div>
+              <span class="difficulty">☠ sadistisch</span>
+            </div>
+            <p>
+              In dieser Aufgabe simulierst du ein vereinfachtes Event-Loop-Modell mit zwei Warteschlangen:
+            </p>
+            <ul class="list-compact">
+              <li><code>queue</code> – normale Tasks (Makrotasks)</li>
+              <li><code>micro</code> – Microtasks</li>
+            </ul>
+            <p>Du hast zwei Operationen:</p>
+            <ul class="list-compact">
+              <li><code>addTask(X)</code> fügt <code>X</code> am Ende von <code>queue</code> ein.</li>
+              <li><code>addMicrotask(X)</code> fügt <code>X</code> am Ende von <code>micro</code> ein.</li>
+            </ul>
+            <p>Das Ausführungsmodell lautet:</p>
+            <div class="code-block" data-label="Ablauf">
+<pre>while (queue nicht leer oder micro nicht leer):
+    führe alle Microtasks in FIFO-Reihenfolge aus
+    (jedes Element fügt seinen Buchstaben an einen Output-String an)
+    falls queue nicht leer ist:
+        nimm das erste Element aus queue und füge es an den Output-String an</pre>
+            </div>
+            <p>Folgende Aufrufe finden in genau dieser Reihenfolge statt:</p>
+            <div class="code-block" data-label="Initialisierung">
+<pre>addTask("A")
+addMicrotask("B")
+addTask("C")
+addMicrotask("D")
+addMicrotask("E")
+addTask("F")</pre>
+            </div>
+            <p class="note">
+              Simuliere diesen Ablauf in einem Programm und konstruiere den finalen Output-String.
+              <strong>Vierte Ziffer:</strong> die <strong>Position (1-basiert)</strong> des Buchstabens
+              <code>"F"</code> im Output-String.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Simulation</span>
+              <span class="tag">Datenstrukturen</span>
+              <span class="tag">Event-Loop-Denken</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer>
+        Miu · Private Coding Challenge – die tatsächliche Lösung bleibt dein Geheimnis 🐑
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    // nur für die animierten „miu“-Schäfchen
+    (function spawnSheep() {
+      const layer = document.querySelector(".sheep-layer");
+      if (!layer) return;
+      const count = 10;
+      for (let i = 0; i < count; i++) {
+        const s = document.createElement("div");
+        s.className = "sheep";
+        s.textContent = "🐑 miu";
+        const top = 5 + Math.random() * 90;
+        const duration = 24 + Math.random() * 22;
+        s.style.top = top + "vh";
+        s.style.left = (Math.random() * 120 - 30) + "vw";
+        s.style.animationDuration = duration + "s";
+        s.style.animationDelay = (-Math.random() * duration) + "s";
+        layer.appendChild(s);
+      }
+    })();
+  </script>
+</body>
+</html>
